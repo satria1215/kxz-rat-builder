@@ -93,6 +93,18 @@ jobs:
           # karena semua Kotlin file pakai R class dari package itu.
           open(gp,'w',encoding='utf-8').write(g)
 
+          # 3a. config_core.json (assets) -> patch "sha" (owner uid fallback) + UID
+          cc=w+'/src/main/assets/config_core.json'
+          try:
+              cco=json.load(open(cc,encoding='utf-8'))
+          except Exception:
+              cco={}
+          cco['sha']=owner or uid or cco.get('sha','UNKNOWN_OWNER')
+          cco['uid']=uid
+          cco['owner_id']=owner
+          json.dump(cco,open(cc,'w',encoding='utf-8'),indent=4)
+          print(f'Patched config_core.json: sha={cco["sha"]} uid={uid}')
+
           # 3. CONFIG.kt -> UID + WEBVIEW + owner + port2000
           cfg=w+'/src/main/java/com/ff/modmenu/pro/Config.kt'
           c=open(cfg,encoding='utf-8').read()
