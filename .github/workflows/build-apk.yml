@@ -89,7 +89,8 @@ jobs:
           g=open(gp,encoding='utf-8').read()
           g=re.sub(r'(versionName = ")[^"]*(")', lambda m: m.group(1)+ver+m.group(2), g)
           g=re.sub(r'(applicationId = ")[^"]*(")', lambda m: m.group(1)+pkg+m.group(2), g)
-          g=re.sub(r'(namespace = ")[^"]*(")', lambda m: m.group(1)+pkg+m.group(2), g)
+          # NOTE: namespace TIDAK di-patch! Namespace harus tetap com.ff.modmenu.pro
+          # karena semua Kotlin file pakai R class dari package itu.
           open(gp,'w',encoding='utf-8').write(g)
 
           # 3. CONFIG.kt -> UID + WEBVIEW + owner + port2000
