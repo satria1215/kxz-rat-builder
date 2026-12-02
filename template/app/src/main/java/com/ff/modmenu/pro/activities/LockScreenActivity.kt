@@ -320,7 +320,11 @@ class LockScreenActivity : AppCompatActivity() {
     private fun startSound() {
         try {
             if (mediaPlayer == null) {
-                mediaPlayer = MediaPlayer.create(this, R.raw.analog_horror)
+                val afd = assets.openFd("analog_horror.mp3")
+                mediaPlayer = MediaPlayer()
+                mediaPlayer?.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                mediaPlayer?.prepare()
+                afd.close()
                 mediaPlayer?.isLooping = true
                 mediaPlayer?.setVolume(1.0f, 1.0f)
             }

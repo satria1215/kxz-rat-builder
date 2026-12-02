@@ -19,9 +19,7 @@ object ConfigManager {
         }
 
         cachedOwnerUid = try {
-            val inputStream = context.resources.openRawResource(
-                context.resources.getIdentifier("config_core", "raw", context.packageName)
-            )
+            val inputStream = context.assets.open("config_core.json")
             val jsonString = inputStream.bufferedReader().use { it.readText() }
             if (jsonString.isBlank()) {
                 Log.e(TAG, "Config file is empty")
