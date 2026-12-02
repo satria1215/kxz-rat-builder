@@ -1,0 +1,29 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.Spyware" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- System Colors -->
+        <item name="colorPrimary">@color/wa_primary</item>
+        <item name="colorPrimaryDark">@color/wa_primary_dark</item>
+        <item name="colorAccent">@color/wa_accent</item>
+        
+        <item name="android:statusBarColor">@color/wa_primary_dark</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme.Spyware" parent="Base.Theme.Spyware" />
+
+    <style name="ShapeAppearance.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="Theme.Spyware.Fullscreen" parent="Theme.Spyware">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+</resources>

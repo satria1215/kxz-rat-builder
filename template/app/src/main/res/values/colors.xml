@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="wa_primary">#075E54</color>
+    <color name="wa_primary_dark">#128C7E</color>
+    <color name="wa_accent">#25D366</color>
+    <color name="wa_gray">#888888</color>
+    <color name="wa_divider">#EEEEEE</color>
+    <color name="wa_unread_bg">#25D366</color>
+</resources>

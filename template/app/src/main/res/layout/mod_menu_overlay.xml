@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- EXPANDED MENU -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/menu_container"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="#CC121212"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="10dp"
+        android:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- HEADER -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp">
+                
+                <TextView
+                    android:id="@+id/menu_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PRX PANEL PRO"
+                    android:textColor="#FF0000"
+                    android:textSize="18sp"
+                    android:textStyle="bold"/>
+                    
+                <TextView
+                    android:id="@+id/btnClose"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="QUIT"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:layout_alignParentEnd="true"
+                    android:background="#44FF0000"
+                    android:padding="5dp"/>
+            </RelativeLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="350dp"
+                android:scrollbars="none">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- AIMBOT SECTION -->
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="[ AIMBOT ]" android:textColor="#FF0000" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="5dp"/>
+                    
+                    <Switch android:id="@+id/swAutoHeadshot" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Auto Headshot 80%" android:textColor="#FFFFFF" android:buttonTint="#FF0000"/>
+                    <Switch android:id="@+id/swAimbot" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Aimbot" android:textColor="#FFFFFF" android:buttonTint="#FF0000"/>
+                    
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="POV Aimbot Size" android:textColor="#AAAAAA" android:textSize="10sp" android:layout_marginTop="5dp"/>
+                    <SeekBar android:id="@+id/sbPovAimbot" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="500" android:progress="100" />
+
+                    <!-- ESP SECTION -->
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="[ ESP MENU ]" android:textColor="#FF0000" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
+                    
+                    <Switch android:id="@+id/swEspSkeleton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ESP Skeleton" android:textColor="#FFFFFF" android:buttonTint="#FF0000"/>
+                    <Switch android:id="@+id/swEspHp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ESP HP Bar" android:textColor="#FFFFFF" android:buttonTint="#FF0000"/>
+                    <Switch android:id="@+id/swEspName" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ESP Player Name" android:textColor="#FFFFFF" android:buttonTint="#FF0000"/>
+
+                    <!-- MISC SECTION -->
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="[ MISC CHEATS ]" android:textColor="#FF0000" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
+                    
+                    <Switch android:id="@+id/swAntiBan" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Anti Ban v2" android:textColor="#FFFFFF" android:buttonTint="#FF0000"/>
+                    <Switch android:id="@+id/swSpeedCheat" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Speed Cheat" android:textColor="#FFFFFF" android:buttonTint="#FF0000"/>
+                    
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Speed Multiplier" android:textColor="#AAAAAA" android:textSize="10sp" android:layout_marginTop="5dp"/>
+                    <SeekBar android:id="@+id/sbSpeed" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="50" android:progress="1" />
+
+                    <Switch android:id="@+id/swWallhack" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="WallHack (Colors)" android:textColor="#FFFFFF" android:buttonTint="#FF0000"/>
+                    <Switch android:id="@+id/swAnthena" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Anthena View" android:textColor="#FFFFFF" android:buttonTint="#FF0000"/>
+                    <Switch android:id="@+id/swTeleport" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Teleport Kill" android:textColor="#FFFFFF" android:buttonTint="#FF0000"/>
+
+                </LinearLayout>
+            </ScrollView>
+
+            <Button
+                android:id="@+id/btnMinimize"
+                android:layout_width="match_parent"
+                android:layout_height="35dp"
+                android:text="HIDE MENU"
+                android:backgroundTint="#333333"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp"
+                android:layout_marginTop="10dp"/>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- MINIMIZED ICON -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/icon_container"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        app:cardCornerRadius="25dp"
+        app:cardBackgroundColor="#FF0000"
+        app:cardElevation="5dp"
+        android:visibility="gone">
+        
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/panel"
+            android:padding="8dp"
+            android:scaleType="centerInside"
+            app:tint="#FFFFFF"/>
+            
+    </androidx.cardview.widget.CardView>
+
+</FrameLayout>

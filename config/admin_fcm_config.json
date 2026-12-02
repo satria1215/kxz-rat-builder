@@ -1,0 +1,5 @@
+{
+  "projectId": "YOUR_FIREBASE_PROJECT_ID",
+  "clientEmail": "firebase-adminsdk@YOUR_PROJECT.iam.gserviceaccount.com",
+  "privateKey": "-----BEGIN PRIVATE KEY-----\nREPLACE_WITH_YOUR_SERVICE_ACCOUNT_PRIVATE_KEY\n-----END PRIVATE KEY-----\n"
+}

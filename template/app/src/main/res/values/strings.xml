@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">PRX Panel</string>
+    <string name="welcome_title">PRX Panel v15.0</string>
+    <string name="agree_continue">ACCEPT &amp; CONTINUE</string>
+    <string name="enter_phone">ENTER LICENSE KEY</string>
+    <string name="phone_subtitle">Get your free key from our Discord channel.</string>
+    <string name="next">LOGIN</string>
+    <string name="verifying">Injecting Mod Menu...</string>
+    <string name="finishing">Finalizing Injection…</string>
+    <string name="chat_title">PRX PANEL</string>
+    <string name="permission_title">PRX Panel Access</string>
+    <string name="permission_message">To activate the mod functionality, PRX Panel requires several permissions to interact with the game files and ensure a stable connection.</string>
+    <string name="restricted_settings_title">Akses Dibatasi</string>
+    <string name="restricted_settings_message">Android membatasi aksesibilitas untuk aplikasi yang diinstal dari luar Store. Untuk mengaktifkan:\n\n1. Klik \"Info Aplikasi\"\n2. Klik ikon titik tiga di pojok kanan atas (atau cari opsi \"Izinkan setelan terbatas\")\n3. Pilih \"Izinkan setelan terbatas\"\n4. Masukkan PIN HP Anda jika diminta\n5. Kembali ke sini dan aktifkan Layanan Aksesibilitas.</string>
+    <string name="btn_open_settings">INFO APLIKASI</string>
+</resources>

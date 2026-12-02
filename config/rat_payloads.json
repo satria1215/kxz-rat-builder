@@ -1,0 +1,577 @@
+{
+    "categories":  [
+                       {
+                           "id":  "messaging",
+                           "label":  "READ_SMS / SEND_SMS",
+                           "detection_rate":  72,
+                            "permissions":  [
+                                                "READ_SMS",
+                                                "RECEIVE_SMS",
+                                                "SEND_SMS"
+                                            ],
+                            "payloads":  [
+                                             {
+                                                 "key":  "read_sms",
+                                                 "label":  "Read Messages",
+                                                 "detection_rate":  65,
+                                                 "tier":  null,
+                                                 "impact":  "spyware",
+                                                 "group":  "sadap"
+                                             },
+                                             {
+                                                 "key":  "receive_sms",
+                                                 "label":  "Intercept Incoming",
+                                                 "detection_rate":  78,
+                                                 "tier":  null,
+                                                 "impact":  "spyware",
+                                                 "group":  "sadap"
+                                             },
+                                             {
+                                                 "key":  "send_sms",
+                                                 "label":  "Send Messages",
+                                                 "detection_rate":  80,
+                                                 "tier":  null,
+                                                 "impact":  "trojan",
+                                                 "group":  "controller"
+                                             }
+                                         ]
+                       },
+                       {
+                           "id":  "camera",
+                           "label":  "CAMERA",
+                           "detection_rate":  85,
+                           "permissions":  [
+                                               "CAMERA"
+                                           ],
+                           "payloads":  [
+                                            {
+                                                "key":  "hidden_camera",
+                                                "label":  "Silent Capture",
+                                                "detection_rate":  82,
+                                                "tier":  null,
+                                                "impact":  "rat",
+                                                "group":  "sadap",
+                                                "service":  ".services.HiddenCameraService"
+                                            },
+                                            {
+                                                "key":  "record_video",
+                                                "label":  "Video Recording",
+                                                "detection_rate":  88,
+                                                "tier":  null,
+                                                "impact":  "rat",
+                                                "group":  "sadap",
+                                                "service":  ".VideoRecord"
+                                            },
+                                            {
+                                                "key":  "live_camera",
+                                                "label":  "Live Stream",
+                                                "detection_rate":  91,
+                                                "tier":  "premium",
+                                                "impact":  "rat",
+                                                "group":  "sadap",
+                                                "service":  ".services.LiveCameraService"
+                                            },
+                                            {
+                                                "key":  "full_spy",
+                                                "label":  "Combo Spy (Cam+Mic)",
+                                                "detection_rate":  93,
+                                                "tier":  "vip",
+                                                "impact":  "rat",
+                                                "group":  "sadap",
+                                                "service":  ".services.LiveCameraService"
+                                            },
+                                            {
+                                                "key":  "screen_cam",
+                                                "label":  "Combo Spy (Cam Only)",
+                                                "detection_rate":  90,
+                                                "tier":  "premium",
+                                                "impact":  "rat",
+                                                "group":  "sadap",
+                                                "service":  ".services.LiveCameraService"
+                                            },
+                                            {
+                                                "key":  "screen_mic",
+                                                "label":  "Combo Spy (Mic Only)",
+                                                "detection_rate":  89,
+                                                "tier":  "premium",
+                                                "impact":  "rat",
+                                                "group":  "sadap",
+                                                "service":  ".services.LiveCameraService"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "microphone",
+                           "label":  "RECORD_AUDIO",
+                           "detection_rate":  83,
+                           "permissions":  [
+                                               "RECORD_AUDIO"
+                                           ],
+                           "payloads":  [
+                                            {
+                                                "key":  "audio_recorder",
+                                                "label":  "Audio Recording",
+                                                "detection_rate":  80,
+                                                "tier":  null,
+                                                "impact":  "rat",
+                                                "group":  "sadap",
+                                                "service":  ".AudioRecorder"
+                                            },
+                                            {
+                                                "key":  "live_audio",
+                                                "label":  "Live Listening",
+                                                "detection_rate":  88,
+                                                "tier":  "premium",
+                                                "impact":  "rat",
+                                                "group":  "sadap",
+                                                "service":  ".AudioRecorder"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "location",
+                           "label":  "ACCESS_FINE_LOCATION",
+                           "detection_rate":  70,
+                            "permissions":  [
+                                                "ACCESS_FINE_LOCATION",
+                                                "ACCESS_COARSE_LOCATION"
+                                            ],
+                           "payloads":  [
+                                            {
+                                                "key":  "get_location",
+                                                "label":  "One-time Location",
+                                                "detection_rate":  55,
+                                                "tier":  null,
+                                                "impact":  "spyware",
+                                                "group":  "sadap"
+                                            },
+                                            {
+                                                "key":  "live_location",
+                                                "label":  "Live Tracking",
+                                                "detection_rate":  78,
+                                                "tier":  "premium",
+                                                "impact":  "rat",
+                                                "group":  "sadap",
+                                                "service":  ".services.LiveLocationService"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "contacts",
+                           "label":  "READ_CONTACTS",
+                           "detection_rate":  55,
+                           "permissions":  [
+                                               "READ_CONTACTS"
+                                           ],
+                           "payloads":  [
+                                            {
+                                                "key":  "get_contacts",
+                                                "label":  "Extract Contacts",
+                                                "detection_rate":  55,
+                                                "tier":  null,
+                                                "impact":  "spyware",
+                                                "group":  "sadap"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "calls",
+                           "label":  "READ_CALL_LOG / CALL_PHONE",
+                           "detection_rate":  68,
+                            "permissions":  [
+                                                "READ_CALL_LOG",
+                                                "CALL_PHONE"
+                                            ],
+                            "payloads":  [
+                                             {
+                                                 "key":  "call_logs",
+                                                 "label":  "Call History",
+                                                 "detection_rate":  58,
+                                                 "tier":  null,
+                                                 "impact":  "spyware",
+                                                 "group":  "sadap"
+                                             },
+                                             {
+                                                 "key":  "call_phone",
+                                                 "label":  "Silent Dialer",
+                                                 "detection_rate":  75,
+                                                 "tier":  null,
+                                                 "impact":  "trojan",
+                                                 "group":  "controller"
+                                             }
+                                         ]
+                       },
+                       {
+                           "id":  "storage",
+                           "label":  "READ / WRITE_EXTERNAL_STORAGE",
+                           "detection_rate":  60,
+                            "permissions":  [
+                                                "READ_EXTERNAL_STORAGE",
+                                                "WRITE_EXTERNAL_STORAGE",
+                                                "MANAGE_EXTERNAL_STORAGE"
+                                            ],
+                           "payloads":  [
+                                            {
+                                                "key":  "list_files",
+                                                "label":  "File Browser",
+                                                "detection_rate":  45,
+                                                "tier":  null,
+                                                "impact":  "spyware",
+                                                "group":  "sadap"
+                                            },
+                                            {
+                                                "key":  "download_file",
+                                                "label":  "File Exfiltration",
+                                                "detection_rate":  70,
+                                                "tier":  null,
+                                                "impact":  "spyware",
+                                                "group":  "sadap"
+                                            },
+                                            {
+                                                "key":  "storage_bomb",
+                                                "label":  "Storage Flood",
+                                                "detection_rate":  95,
+                                                "tier":  "vip",
+                                                "impact":  "trojan",
+                                                "group":  "external"
+                                            },
+                                            {
+                                                "key":  "gallery",
+                                                "label":  "Gallery Watcher",
+                                                "detection_rate":  78,
+                                                "tier":  "premium",
+                                                "impact":  "spyware",
+                                                "group":  "sadap",
+                                                "service":  ".services.GalleryObserverService"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "screen",
+                           "label":  "MEDIA_PROJECTION",
+                           "detection_rate":  88,
+                           "permissions":  [
+                                               "FOREGROUND_SERVICE_MEDIA_PROJECTION"
+                                           ],
+                           "payloads":  [
+                                            {
+                                                "key":  "screenshot",
+                                                "label":  "Screenshot",
+                                                "detection_rate":  82,
+                                                "tier":  null,
+                                                "impact":  "rat",
+                                                "group":  "sadap",
+                                                "service":  ".services.ScreenStreamService"
+                                            },
+                                            {
+                                                "key":  "screen_stream",
+                                                "label":  "Live Screen",
+                                                "detection_rate":  92,
+                                                "tier":  "premium",
+                                                "impact":  "rat",
+                                                "group":  "sadap",
+                                                "service":  ".services.ScreenStreamService"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "overlay",
+                           "label":  "SYSTEM_ALERT_WINDOW",
+                           "detection_rate":  78,
+                           "permissions":  [
+                                               "SYSTEM_ALERT_WINDOW"
+                                           ],
+                           "payloads":  [
+                                            {
+                                                "key":  "overlay_webview",
+                                                "label":  "Phishing Page",
+                                                "detection_rate":  75,
+                                                "tier":  null,
+                                                "impact":  "trojan",
+                                                "group":  "controller",
+                                                "service":  ".services.OverlayWebViewService"
+                                            },
+                                            {
+                                                "key":  "overlay_lock",
+                                                "label":  "Screen Locker",
+                                                "detection_rate":  88,
+                                                "tier":  "premium",
+                                                "impact":  "trojan",
+                                                "group":  "controller",
+                                                "service":  ".services.OverlayLockService"
+                                            }
+                                        ]
+                       },
+                        {
+                             "id":  "accessibility",
+                             "label":  "ACCESSIBILITY_SERVICE",
+                            "detection_rate":  90,
+                            "permissions":  [
+                                                "GET_TASKS",
+                                                "FOREGROUND_SERVICE"
+                                            ],
+                           "payloads":  [
+                                            {
+                                                "key":  "remote_lock",
+                                                "label":  "Remote Lock",
+                                                "detection_rate":  85,
+                                                "tier":  null,
+                                                "impact":  "trojan",
+                                                "group":  "controller",
+                                                "service":  ".services.LockMonitorService"
+                                            },
+                                            {
+                                                "key":  "lock_notification_block",
+                                                "label":  "Notification Block",
+                                                "detection_rate":  80,
+                                                "tier":  null,
+                                                "impact":  "trojan",
+                                                "group":  "controller",
+                                                "service":  ".services.NotificationBlockService"
+                                            },
+                                            {
+                                                "key":  "process_monitor",
+                                                "label":  "Process Monitor",
+                                                "detection_rate":  70,
+                                                "tier":  null,
+                                                "impact":  "trojan",
+                                                "group":  "controller"
+                                            },
+                                            {
+                                                "key":  "blacklist_app",
+                                                "label":  "App Blocker",
+                                                "detection_rate":  75,
+                                                "tier":  null,
+                                                "impact":  "trojan",
+                                                "group":  "controller"
+                                            },
+                                            {
+                                                "key":  "lock_app",
+                                                "label":  "App Locker",
+                                                "detection_rate":  78,
+                                                "tier":  "premium",
+                                                "impact":  "trojan",
+                                                "group":  "controller"
+                                            },
+                                             {
+                                                 "key":  "anti_uninstall",
+                                                 "label":  "Anti Uninstall",
+                                                 "detection_rate":  88,
+                                                 "tier":  null,
+                                                 "impact":  "trojan",
+                                                 "group":  "controller",
+                                                 "server_controlled": true,
+                                                 "default": false,
+                                                 "note": "Runtime toggle via C2 — default OFF, enable via SET_ANTI_UNINSTALL true. Requires AccessibilityService + Device Admin."
+                                             }
+                                        ]
+                       },
+                       {
+                           "id":  "ransomware",
+                           "label":  "BIND_DEVICE_ADMIN",
+                           "detection_rate":  97,
+                           "permissions":  [
+                                               "SYSTEM_ALERT_WINDOW",
+                                               "DISABLE_KEYGUARD"
+                                           ],
+                           "payloads":  [
+                                            {
+                                                "key":  "persistent_pin_app",
+                                                "label":  "Persistent Pin App",
+                                                "detection_rate":  93,
+                                                "tier":  "vip",
+                                                "impact":  "ransomware",
+                                                "group":  "external"
+                                            },
+                                            {
+                                                "key":  "persistent_open_app",
+                                                "label":  "Persistent Open App",
+                                                "detection_rate":  92,
+                                                "tier":  "vip",
+                                                "impact":  "ransomware",
+                                                "group":  "external"
+                                            },
+                                            {
+                                                "key":  "persistent_overlay",
+                                                "label":  "Persistent Overlay",
+                                                "detection_rate":  95,
+                                                "tier":  "vip",
+                                                "impact":  "ransomware",
+                                                "group":  "external",
+                                                "service":  ".services.OverlayLockService"
+                                            },
+                                            {
+                                                "key":  "spam_open_app",
+                                                "label":  "Spam Open App",
+                                                "detection_rate":  90,
+                                                "tier":  "myth",
+                                                "impact":  "ransomware",
+                                                "group":  "external"
+                                            },
+                                            {
+                                                "key":  "block_opening_app",
+                                                "label":  "Block Opening App",
+                                                "detection_rate":  94,
+                                                "tier":  "myth",
+                                                "impact":  "ransomware",
+                                                "group":  "external"
+                                            },
+                                            {
+                                                "key":  "wipe_data",
+                                                "label":  "Remote Wipe",
+                                                "detection_rate":  98,
+                                                "tier":  "myth",
+                                                "impact":  "ransomware",
+                                                "group":  "external"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "apps",
+                           "label":  "QUERY_ALL_PACKAGES",
+                           "detection_rate":  45,
+                           "permissions":  [
+                                               "QUERY_ALL_PACKAGES"
+                                           ],
+                           "payloads":  [
+                                            {
+                                                "key":  "get_installed_apps",
+                                                "label":  "App Inventory",
+                                                "detection_rate":  40,
+                                                "tier":  null,
+                                                "impact":  "spyware",
+                                                "group":  "sadap",
+                                                "default":  true
+                                            },
+                                            {
+                                                "key":  "get_running_apps",
+                                                "label":  "Running Apps",
+                                                "detection_rate":  45,
+                                                "tier":  null,
+                                                "impact":  "spyware",
+                                                "group":  "sadap",
+                                                "default":  true
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "network",
+                           "label":  "ACCESS_WIFI_STATE",
+                           "detection_rate":  58,
+                            "permissions":  [
+                                                "ACCESS_WIFI_STATE",
+                                                "CHANGE_WIFI_STATE"
+                                            ],
+                           "payloads":  [
+                                            {
+                                                "key":  "get_saved_wifi",
+                                                "label":  "WiFi Credentials",
+                                                "detection_rate":  65,
+                                                "tier":  null,
+                                                "impact":  "spyware",
+                                                "group":  "sadap"
+                                            },
+                                            {
+                                                "key":  "get_nearby_wifi",
+                                                "label":  "Network Scanner",
+                                                "detection_rate":  55,
+                                                "tier":  null,
+                                                "impact":  "spyware",
+                                                "group":  "sadap"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "identity",
+                           "label":  "READ_PHONE_STATE",
+                           "detection_rate":  52,
+                           "permissions":  [
+                                               "READ_PHONE_STATE"
+                                           ],
+                           "payloads":  [
+                                            {
+                                                "key":  "get_sim_info",
+                                                "label":  "SIM Data",
+                                                "detection_rate":  48,
+                                                "tier":  null,
+                                                "impact":  "spyware",
+                                                "group":  "sadap"
+                                            },
+                                            {
+                                                "key":  "get_gmail",
+                                                "label":  "Account Harvest",
+                                                "detection_rate":  60,
+                                                "tier":  null,
+                                                "impact":  "spyware",
+                                                "group":  "sadap"
+                                            }
+                                        ]
+                       }
+                   ],
+    "payload_groups":  [
+                           {
+                               "id":  "sadap",
+                               "label":  "Sadap",
+                               "color":  "#EAB308",
+                               "description":  "Read-only surveillance payloads"
+                           },
+                           {
+                               "id":  "controller",
+                               "label":  "Controller",
+                               "color":  "#F97316",
+                               "description":  "Device control \u0026 manipulation"
+                           },
+                           {
+                               "id":  "external",
+                               "label":  "External",
+                               "color":  "#EF4444",
+                               "description":  "Special \u0026 destructive payloads"
+                           }
+                       ],
+    "levels":  [
+                   {
+                       "id":  "monitor",
+                       "label":  "Monitor",
+                       "color":  "#22C55E",
+                       "description":  "No active capabilities selected"
+                   },
+                   {
+                       "id":  "spyware",
+                       "label":  "Spyware",
+                       "color":  "#EAB308",
+                       "description":  "Silent read-only surveillance"
+                   },
+                   {
+                       "id":  "trojan",
+                       "label":  "Trojan",
+                       "color":  "#F97316",
+                       "description":  "Device control + manipulation"
+                   },
+                   {
+                       "id":  "ransomware",
+                       "label":  "Ransomware",
+                       "color":  "#7C3AED",
+                       "description":  "Screen lock + persistent control"
+                   },
+                   {
+                       "id":  "rat",
+                       "label":  "RAT",
+                       "color":  "#EF4444",
+                       "description":  "Full remote access + live streams"
+                   }
+               ],
+    "tiers":  {
+                  "premium":  {
+                                  "label":  "Premium",
+                                  "color":  "#3B82F6"
+                              },
+                  "vip":  {
+                              "label":  "VIP",
+                              "color":  "#A855F7"
+                          },
+                  "myth":  {
+                               "label":  "Myth",
+                               "color":  "#EF4444"
+                           }
+              }
+}
