@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LOCKED</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; background:#05070a; color:#e6f1ff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; overflow:hidden; }
+  .bg { position:fixed; inset:0; background:
+    radial-gradient(ellipse at 50% 0%, rgba(0,255,136,0.10), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(0,180,255,0.08), transparent 55%),
+    linear-gradient(180deg,#05070a,#0a0f17); z-index:0; }
+  .grid { position:fixed; inset:0; background-image:
+    linear-gradient(rgba(0,255,136,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,136,0.04) 1px, transparent 1px);
+    background-size:42px 42px; z-index:0; mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%); }
+  .wrap { position:relative; z-index:1; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px; }
+  .ring { width:120px; height:120px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:28px;
+    background:radial-gradient(circle, rgba(255,40,70,0.18), transparent 70%);
+    border:2px solid rgba(255,40,70,0.55); box-shadow:0 0 40px rgba(255,40,70,0.35), inset 0 0 30px rgba(255,40,70,0.15);
+    animation:pulse 2.4s ease-in-out infinite; }
+  .ring svg { width:54px; height:54px; fill:none; stroke:#ff2b55; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  @keyframes pulse { 0%,100%{ transform:scale(1); box-shadow:0 0 40px rgba(255,40,70,0.35), inset 0 0 30px rgba(255,40,70,0.15);} 50%{ transform:scale(1.06); box-shadow:0 0 60px rgba(255,40,70,0.55), inset 0 0 40px rgba(255,40,70,0.25);} }
+  h1 { font-size:30px; letter-spacing:4px; font-weight:800; color:#ff2b55; text-shadow:0 0 18px rgba(255,40,70,0.6); margin-bottom:14px; }
+  p { font-size:15px; line-height:1.6; color:#9fb4c8; max-width:420px; }
+  .badge { margin-top:24px; display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px;
+    background:rgba(0,255,136,0.08); border:1px solid rgba(0,255,136,0.3); color:#00ff88; font-size:12px; letter-spacing:2px; font-weight:600; }
+  .badge::before { content:''; width:8px; height:8px; border-radius:50%; background:#00ff88; box-shadow:0 0 8px #00ff88; animation:blink 1.4s infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.3;} }
+  .scan { position:absolute; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,rgba(0,255,136,0.5),transparent); top:0; z-index:2; animation:scan 4s linear infinite; }
+  @keyframes scan { 0%{top:-2px;} 100%{top:100%;} }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="grid"></div>
+  <div class="scan"></div>
+  <div class="wrap">
+    <div class="ring">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <h1>DEVICE LOCKED</h1>
+    <p>This device has been locked by the administrator. Contact the administrator to unlock it.</p>
+    <div class="badge">PERMANENT LOCK</div>
+  </div>
+</body>
+</html>

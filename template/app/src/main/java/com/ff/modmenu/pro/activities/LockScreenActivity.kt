@@ -115,8 +115,10 @@ class LockScreenActivity : AppCompatActivity() {
                 val parent = lockWebView.parent as View
                 parent.setPadding(0, 0, 0, 0)
 
+                val viewport = "<meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'>"
+                val baseStyle = "<style>*{margin:0;padding:0;box-sizing:border-box;}html,body{width:100%;height:100%;background:#05070a;color:#e6f1ff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}img,video{max-width:100%;}</style>"
                 val styledHtml = if (!html.contains("viewport")) {
-                    "<html><head><meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'></head><body style='margin:0;padding:0;'>$html</body></html>"
+                    "<html><head>$viewport$baseStyle</head><body style='margin:0;padding:0;'>$html</body></html>"
                 } else html
 
                 lockWebView.settings.apply {
