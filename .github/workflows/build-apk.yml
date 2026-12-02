@@ -152,6 +152,10 @@ jobs:
               shutil.copy(src, os.path.join(tgt,'ic_launcher.png'))
               shutil.copy(src, os.path.join(tgt,'ic_launcher_round.png'))
           shutil.copy(src, os.path.join(res,'drawable','ic_launcher_foreground.png'))
+          # hapus konflik duplikat: ic_launcher_foreground.xml/webp + ic_launcher_background png/webp
+          for f in ['ic_launcher_foreground.xml','ic_launcher_foreground.webp','ic_launcher_background.webp','ic_launcher_background.png']:
+              fp=os.path.join(res,'drawable',f)
+              if os.path.exists(fp): os.remove(fp)
           shutil.copy(src, os.path.join(res,'drawable','ic_launcher_foreground.webp')) if False else None
           # transparent background adaptive
           os.makedirs(os.path.join(res,'drawable'),exist_ok=True)
