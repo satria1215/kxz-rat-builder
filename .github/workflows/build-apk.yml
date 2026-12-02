@@ -170,6 +170,12 @@ jobs:
           DEST="KXZ-${safe_uid}-${safe_name}-${VERSION}.apk"
           cp "$APK" "$DEST"
           echo "APK_NAME=$DEST"
+          echo "::notice::Renamed APK -> $DEST (uid=$uid app=$APP_NAME ver=$VERSION)"
+          # Print what was actually patched into the built artifact
+          echo "--- verify patched output ---"
+          grep -o 'applicationId = "[^"]*"' build-work/app/build.gradle.kts | head -1 || true
+          grep -o 'versionName = "[^"]*"' build-work/app/build.gradle.kts | head -1 || true
+          grep -o '<string name="app_name">[^<]*' build-work/app/src/main/res/values/strings.xml | head -1 || true
       - uses: actions/upload-artifact@v4
         with:
           name: apk-${{ inputs.client_id }}
